@@ -32,6 +32,18 @@ export default tseslint.config(
     },
     rules: {
       ...perfectionist.configs['recommended-natural'].rules,
+      'perfectionist/sort-imports': 'off',
+      'perfectionist/sort-classes': 'off',
+    },
+  },
+  {
+    rules: {
+      '@typescript-eslint/restrict-template-expressions': [
+        'error',
+        {
+          allowNumber: true,
+        },
+      ],
     },
   },
   {
