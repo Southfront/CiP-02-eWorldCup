@@ -18,11 +18,8 @@ class TournamentApp {
     this.statistics = new TournamentStatistics();
   }
 
-  /**
-   * Part 1: Generate matches for a specific round
-   */
   runPartOne(round: number): void {
-    console.log('\n=== DEL 1: Runda Matchningar ===');
+    console.log('\n--- DEL 1: Runda Matchningar ---');
     console.log(
       `Antal deltagare: ${String(this.playerRepository.getPlayerCount())}`,
     );
@@ -35,21 +32,18 @@ class TournamentApp {
     });
   }
 
-  /**
-   * Part 2: Answer tournament queries efficiently
-   */
   runPartTwo(): void {
-    console.log('\n=== DEL 2: Turneringsstatistik ===\n');
+    console.log('\n--- DEL 2: Turneringsstatistik ---n');
 
     const n = this.playerRepository.getPlayerCount();
 
-    // Query 1: Max antal rundor
+    // 2.1: Max antal rundor
     const maxRounds = this.statistics.getMaxRounds(n);
     console.log(
       `1. Max antal rundor för ${String(n)} deltagare: ${String(maxRounds)}`,
     );
 
-    // Query 2: Återstående par efter D rundor
+    // 2.2: Återstående par efter D rundor
     const completedRounds = 3;
     const remainingPairs = this.statistics.getRemainingPairs(
       n,
@@ -59,7 +53,7 @@ class TournamentApp {
       `2. Återstående par efter ${String(completedRounds)} rundor: ${String(remainingPairs)}`,
     );
 
-    // Query 3: Direktfråga - vem möter spelare i i runda d?
+    // 2.3: Direktfråga - vem möter spelare i i runda d?
     const playerIndex = 4; // Ethan (0-indexed)
     const round = 2;
     const opponentIndex = this.scheduler.getOpponentIndex(playerIndex, round);
@@ -76,7 +70,7 @@ class TournamentApp {
    * Demonstrates all tournament rounds
    */
   showAllRounds(): void {
-    console.log('\n=== ALLA RUNDOR ===\n');
+    console.log('\n--- ALLA RUNDOR ---\n');
 
     const maxRounds = this.statistics.getMaxRounds(
       this.playerRepository.getPlayerCount(),
@@ -92,11 +86,7 @@ class TournamentApp {
   }
 }
 
-// ============================================================================
-// MAIN EXECUTION
-// ============================================================================
-
-function main() {
+const main = () => {
   console.log('╔═══════════════════════════════════════════════════════════╗');
   console.log('║         eWorldCup Tournament System  v1.0                 ║');
   console.log('║         Round-Robin Scheduler                             ║');
@@ -118,28 +108,10 @@ function main() {
       playersData.slice(0, 10) as Player[],
     );
     mediumTournament.runPartTwo();
-
-    console.log('\n=== DEL 2 ===\n');
-
-    // Test with 10^18 participants (1 quintillion!)
-    const n = 1234567890123456; // 10^18
-    const stats = new TournamentStatistics();
-
-    console.log(`Turnering med ${n} deltagare:`);
-    console.log(`2.1 - Max antal rundor: ${stats.getMaxRounds(n)}`);
-
-    const totalPairs = (n * (n - 1)) / 2;
-    console.log(`2.2 - Totalt antal unika par: ${totalPairs}`);
-
-    const remainingAfter5 = stats.getRemainingPairs(n, 123456789012345);
-    console.log(
-      `2.3 - Återstående par efter 123456789012345 rundor: ${remainingAfter5}`,
-    );
   } catch (error) {
     console.error('❌ Fel:', error instanceof Error ? error.message : error);
     process.exit(1);
   }
-}
+};
 
-// Run the application
 main();
